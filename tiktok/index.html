@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect TikTok – Stories In Town</title>
+<link rel="icon" href="../avatar.png">
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:#111827; background:#f6f8fb; line-height:1.6; }
+  .wrap { max-width:640px; margin:0 auto; padding:32px 20px; }
+  .card { background:#fff; border-radius:16px; padding:28px; box-shadow:0 6px 24px rgba(0,0,0,.08); }
+  h1 { margin-top:0; font-size:1.6rem; }
+  label { font-weight:600; display:block; margin:16px 0 6px; }
+  input, textarea { width:100%; box-sizing:border-box; font:inherit; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; }
+  textarea { font-family: ui-monospace, Consolas, monospace; font-size:.9rem; min-height:90px; }
+  button { margin-top:16px; background:#111827; color:#fff; border:0; border-radius:10px; padding:12px 18px; font:inherit; font-weight:600; cursor:pointer; }
+  .muted { color:#6b7280; font-size:.92rem; }
+  .ok { color:#047857; font-weight:600; }
+  .err { color:#b91c1c; font-weight:600; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="../">← Stories In Town</a></p>
+  <div class="card">
+    <h1>Connect TikTok</h1>
+
+    <div id="start">
+      <p>This page connects the Stories In Town publishing tool to the channel's own TikTok account. It is used only by the channel owner.</p>
+      <label for="ck">Client key</label>
+      <input id="ck" placeholder="aw…" autocomplete="off">
+      <p class="muted">Found in TikTok for Developers → your app → App details / Credentials.</p>
+      <button id="go">Log in with TikTok</button>
+    </div>
+
+    <div id="done" class="hidden">
+      <p class="ok">TikTok returned a code.</p>
+      <label for="code">Code</label>
+      <textarea id="code" readonly></textarea>
+      <button id="copy">Copy code</button>
+      <p class="muted">Within 5 minutes: GitHub → Storiesintown → Actions → <b>tiktok-login</b> → Run workflow → paste the code → Run. The code works only once.</p>
+    </div>
+
+    <p id="error" class="err hidden"></p>
+  </div>
+  <p class="muted"><a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms of Service</a></p>
+</div>
+<script>
+  const REDIRECT = "https://storiesintown-cpu.github.io/tiktok/";
+  const q = new URLSearchParams(location.search);
+  const $ = id => document.getElementById(id);
+  let saved = "";
+  try { saved = localStorage.getItem("tt_ck") || ""; } catch (e) {}
+  $("ck").value = saved;
+  if (q.get("error")) {
+    $("error").textContent = "TikTok: " + q.get("error") + " " + (q.get("error_description") || "");
+    $("error").classList.remove("hidden");
+  }
+  if (q.get("code")) {
+    $("start").classList.add("hidden");
+    $("done").classList.remove("hidden");
+    $("code").value = q.get("code");
+  }
+  $("go").onclick = () => {
+    const ck = $("ck").value.trim();
+    if (!ck) { $("ck").focus(); return; }
+    try { localStorage.setItem("tt_ck", ck); } catch (e) {}
+    const state = Math.random().toString(36).slice(2);
+    const url = "https://www.tiktok.com/v2/auth/authorize/?client_key=" + encodeURIComponent(ck) +
+      "&scope=" + encodeURIComponent("user.info.basic,video.upload") +
+      "&response_type=code&redirect_uri=" + encodeURIComponent(REDIRECT) + "&state=" + state;
+    location.href = url;
+  };
+  $("copy").onclick = async () => {
+    const t = $("code"); t.select();
+    try { await navigator.clipboard.writeText(t.value); $("copy").textContent = "Copied ✓"; }
+    catch (e) { document.execCommand("copy"); $("copy").textContent = "Copied ✓"; }
+  };
+</script>
+</body>
+</html>

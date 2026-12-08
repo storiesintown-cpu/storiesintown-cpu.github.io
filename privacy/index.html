@@ -29,9 +29,10 @@
 
     <h2>Information the App accesses</h2>
     <p>The App requests a single Google permission, <code>https://www.googleapis.com/auth/youtube.upload</code>, which lets it upload videos and set their title, description, tags and privacy status on the owner's YouTube channel. It does not read, collect or store any other data from Google accounts, and it does not access any data of other YouTube users or viewers.</p>
+    <p>On Instagram the App uses the permissions to publish content (Reels) to the channel's own professional account. On TikTok it uses <code>user.info.basic</code> (to identify the connected account) and <code>video.upload</code> (to send a video to the account's TikTok inbox as a draft, which the owner then reviews and posts inside the TikTok app). No data of other Instagram or TikTok users is accessed.</p>
 
     <h2>How information is stored</h2>
-    <p>The authorization token is stored as an encrypted secret in the owner's private GitHub repository and is used only to perform uploads. No personal data is sold, rented, shared with third parties or used for advertising.</p>
+    <p>Authorization tokens are stored as an encrypted secret in the owner's private GitHub repository and are used only to perform uploads. No personal data is sold, rented, shared with third parties or used for advertising.</p>
 
     <h2>Use of Google user data</h2>
     <p>The App's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. The App uses YouTube API Services; see also the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
@@ -40,7 +41,7 @@
     <p>Stories In Town does not collect personal data from people who watch its videos. Viewing, likes and comments happen on YouTube, TikTok and Instagram and are governed by those platforms' own privacy policies.</p>
 
     <h2>Revoking access</h2>
-    <p>Access granted to the App can be revoked at any time from <a href="https://myaccount.google.com/permissions">Google Account → Third-party apps &amp; services</a>. Revoking access deletes the App's ability to upload; the stored token stops working immediately.</p>
+    <p>Access granted to the App can be revoked at any time from <a href="https://myaccount.google.com/permissions">Google Account → Third-party apps &amp; services</a>, from Instagram → Settings → Apps and websites, and from TikTok → Settings → Security → Manage app permissions. Revoking access deletes the App's ability to upload; the stored token stops working immediately.</p>
 
     <h2>Changes</h2>
     <p>If this policy changes, the new version will be published on this page with a new date.</p>
