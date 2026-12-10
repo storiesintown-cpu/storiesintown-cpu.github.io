@@ -68,7 +68,7 @@
     try { localStorage.setItem("tt_ck", ck); } catch (e) {}
     const state = Math.random().toString(36).slice(2);
     const url = "https://www.tiktok.com/v2/auth/authorize/?client_key=" + encodeURIComponent(ck) +
-      "&scope=" + encodeURIComponent("user.info.basic,video.upload") +
+      "&scope=" + encodeURIComponent("user.info.basic,video.upload,video.publish") +
       "&response_type=code&redirect_uri=" + encodeURIComponent(REDIRECT) + "&state=" + state;
     location.href = url;
   };
